@@ -1,0 +1,78 @@
+"use client"
+
+import { Play, Plus, Star, Check } from "lucide-react"
+import { Button } from "@/components/ui/button"
+import { useState } from "react"
+
+interface MediaCardProps {
+  id: number
+  title: string
+  year: string
+  rating: number
+  image: string
+  premium?: boolean
+}
+
+export function MediaCard({ title, year, rating, image, premium }: MediaCardProps) {
+  const [isHovered, setIsHovered] = useState(false)
+  const [isAdded, setIsAdded] = useState(false)
+
+  return (
+    <div
+      className="group relative rounded-xl overflow-hidden cursor-pointer transition-all duration-500 ease-out hover:scale-[1.08] hover:z-30 flex-shrink-0"
+      onMouseEnter={() => setIsHovered(true)}
+      onMouseLeave={() => setIsHovered(false)}
+    >
+      <div className="aspect-[2/3] relative bg-card/50 rounded-xl overflow-hidden border border-border/30 shadow-lg group-hover:shadow-2xl transition-shadow duration-500">
+        <img
+          src={`/.jpg?height=600&width=400&query=${image}`}
+          alt={title}
+          className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-110"
+        />
+        <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-transparent opacity-60 group-hover:opacity-100 transition-all duration-500" />
+
+        {isHovered && (
+          <div className="absolute inset-0 flex flex-col justify-end p-4 animate-in fade-in slide-in-from-bottom-4 duration-300">
+            <div className="space-y-3">
+              <h3 className="font-bold text-base lg:text-lg text-balance leading-tight drop-shadow-lg">{title}</h3>
+              <div className="flex items-center gap-2 text-xs lg:text-sm text-muted-foreground font-medium">
+                <span>{year}</span>
+                <span>•</span>
+                <div className="flex items-center gap-1">
+                  <Star className="w-3 h-3 fill-accent-orange text-accent-orange drop-shadow-sm" />
+                  <span className="text-foreground font-bold">{rating}</span>
+                </div>
+              </div>
+              <div className="flex items-center gap-2 pt-2">
+                <Button
+                  size="sm"
+                  className="flex-1 h-9 text-xs gap-1.5 font-bold bg-gradient-primary text-background hover:opacity-90 transition-all duration-300 hover:shadow-lg hover:shadow-primary/50"
+                >
+                  <Play className="w-3.5 h-3.5 fill-current" />
+                  Play
+                </Button>
+                <Button
+                  size="sm"
+                  className="h-9 w-9 p-0 glass-effect border-border/50 bg-background/40 hover:bg-muted/50 transition-all duration-300"
+                  onClick={() => setIsAdded(!isAdded)}
+                >
+                  {isAdded ? <Check className="w-4 h-4 text-accent-green" /> : <Plus className="w-4 h-4" />}
+                </Button>
+              </div>
+            </div>
+          </div>
+        )}
+      </div>
+
+      {premium && (
+        <div className="absolute top-3 right-3 px-2.5 py-1 rounded-lg bg-gradient-primary text-background text-xs font-black shadow-lg shadow-primary/30">
+          PREMIUM
+        </div>
+      )}
+
+      <div className="absolute top-3 left-3 px-2.5 py-1 rounded-lg bg-black/70 backdrop-blur-md text-xs font-bold border border-white/10">
+        4K
+      </div>
+    </div>
+  )
+}
