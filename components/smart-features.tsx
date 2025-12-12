@@ -1,6 +1,8 @@
 "use client"
 
 import { Sparkles, Zap, Brain, TrendingUp, Shield, Gauge } from "lucide-react"
+import { Button } from "@/components/ui/button"
+import Link from "next/link"
 
 const features = [
   {
@@ -75,11 +77,28 @@ export function SmartFeatures() {
 
       <div className="relative rounded-2xl glossy-card border border-primary/40 p-8 lg:p-12 text-center overflow-hidden">
         <div className="absolute inset-0 bg-gradient-to-br from-primary/10 via-transparent to-transparent" />
-        <div className="relative">
+        <div className="relative space-y-6">
           <p className="text-lg lg:text-xl font-black text-foreground mb-2">Cinema, Reinvented.</p>
           <p className="text-base lg:text-lg text-muted-foreground font-bold">
             Better than Plex. Smarter than Netflix. Yours forever.
           </p>
+          <div className="flex justify-center gap-4 pt-4">
+            <Button
+              size="lg"
+              className="font-bold bg-gradient-primary text-background hover:opacity-90 transition-all duration-300 hover:scale-105 hover:shadow-lg hover:shadow-primary/50"
+              asChild
+            >
+              <Link href="/download">Get Started Free</Link>
+            </Button>
+            <Button
+              size="lg"
+              variant="outline"
+              className="font-bold glass-effect border-border/50 hover:bg-muted/30 transition-all duration-300 bg-transparent"
+              asChild
+            >
+              <Link href="/features">Learn More</Link>
+            </Button>
+          </div>
         </div>
       </div>
     </section>

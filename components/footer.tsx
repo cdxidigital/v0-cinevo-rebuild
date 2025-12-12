@@ -2,6 +2,26 @@
 
 import { Github, Twitter, Mail, Heart } from "lucide-react"
 import { Button } from "@/components/ui/button"
+import { CinevoLogo } from "@/components/cinevo-logo"
+import Link from "next/link"
+
+const footerLinks = {
+  product: [
+    { label: "Features", href: "/features" },
+    { label: "Pricing", href: "/pricing" },
+    { label: "Download", href: "/download" },
+  ],
+  company: [
+    { label: "About", href: "/about" },
+    { label: "Blog", href: "/blog" },
+    { label: "Careers", href: "/careers" },
+  ],
+  legal: [
+    { label: "Privacy", href: "/privacy" },
+    { label: "Terms", href: "/terms" },
+    { label: "Contact", href: "/contact" },
+  ],
+}
 
 export function Footer() {
   return (
@@ -9,106 +29,55 @@ export function Footer() {
       <div className="container mx-auto px-4 lg:px-8 py-16 lg:py-20">
         <div className="grid md:grid-cols-4 gap-8 lg:gap-12 mb-12">
           <div>
-            <div className="flex items-center gap-2 mb-4">
-              <div className="w-10 h-10 rounded-lg bg-gradient-primary flex items-center justify-center">
-                <svg viewBox="0 0 24 24" className="w-5 h-5 text-background fill-current">
-                  <path d="M8 5v14l11-7z" />
-                </svg>
-              </div>
-              <span className="text-xl font-black" style={{ color: "#00C1F4" }}>
-                CINEVO
-              </span>
-            </div>
+            <CinevoLogo variant="auto" size="md" className="mb-4" />
             <p className="text-sm text-muted-foreground font-medium">Cinema, Reinvented.</p>
           </div>
 
           <div>
             <h4 className="font-black text-base mb-4">Product</h4>
             <ul className="space-y-2">
-              <li>
-                <a
-                  href="#"
-                  className="text-sm text-muted-foreground hover:text-foreground transition-colors font-medium"
-                >
-                  Features
-                </a>
-              </li>
-              <li>
-                <a
-                  href="#"
-                  className="text-sm text-muted-foreground hover:text-foreground transition-colors font-medium"
-                >
-                  Pricing
-                </a>
-              </li>
-              <li>
-                <a
-                  href="#"
-                  className="text-sm text-muted-foreground hover:text-foreground transition-colors font-medium"
-                >
-                  Download
-                </a>
-              </li>
+              {footerLinks.product.map((link) => (
+                <li key={link.label}>
+                  <Link
+                    href={link.href}
+                    className="text-sm text-muted-foreground hover:text-foreground transition-colors font-medium"
+                  >
+                    {link.label}
+                  </Link>
+                </li>
+              ))}
             </ul>
           </div>
 
           <div>
             <h4 className="font-black text-base mb-4">Company</h4>
             <ul className="space-y-2">
-              <li>
-                <a
-                  href="#"
-                  className="text-sm text-muted-foreground hover:text-foreground transition-colors font-medium"
-                >
-                  About
-                </a>
-              </li>
-              <li>
-                <a
-                  href="#"
-                  className="text-sm text-muted-foreground hover:text-foreground transition-colors font-medium"
-                >
-                  Blog
-                </a>
-              </li>
-              <li>
-                <a
-                  href="#"
-                  className="text-sm text-muted-foreground hover:text-foreground transition-colors font-medium"
-                >
-                  Careers
-                </a>
-              </li>
+              {footerLinks.company.map((link) => (
+                <li key={link.label}>
+                  <Link
+                    href={link.href}
+                    className="text-sm text-muted-foreground hover:text-foreground transition-colors font-medium"
+                  >
+                    {link.label}
+                  </Link>
+                </li>
+              ))}
             </ul>
           </div>
 
           <div>
             <h4 className="font-black text-base mb-4">Legal</h4>
             <ul className="space-y-2">
-              <li>
-                <a
-                  href="#"
-                  className="text-sm text-muted-foreground hover:text-foreground transition-colors font-medium"
-                >
-                  Privacy
-                </a>
-              </li>
-              <li>
-                <a
-                  href="#"
-                  className="text-sm text-muted-foreground hover:text-foreground transition-colors font-medium"
-                >
-                  Terms
-                </a>
-              </li>
-              <li>
-                <a
-                  href="#"
-                  className="text-sm text-muted-foreground hover:text-foreground transition-colors font-medium"
-                >
-                  Contact
-                </a>
-              </li>
+              {footerLinks.legal.map((link) => (
+                <li key={link.label}>
+                  <Link
+                    href={link.href}
+                    className="text-sm text-muted-foreground hover:text-foreground transition-colors font-medium"
+                  >
+                    {link.label}
+                  </Link>
+                </li>
+              ))}
             </ul>
           </div>
         </div>
@@ -120,14 +89,38 @@ export function Footer() {
           </p>
 
           <div className="flex items-center gap-4">
-            <Button variant="ghost" size="icon" className="hover:bg-muted/50">
-              <Github className="w-5 h-5" />
+            <Button
+              variant="ghost"
+              size="icon"
+              className="hover:bg-muted/50 hover:text-primary transition-all"
+              aria-label="GitHub"
+              asChild
+            >
+              <a href="https://github.com/cinevo" target="_blank" rel="noopener noreferrer">
+                <Github className="w-5 h-5" />
+              </a>
             </Button>
-            <Button variant="ghost" size="icon" className="hover:bg-muted/50">
-              <Twitter className="w-5 h-5" />
+            <Button
+              variant="ghost"
+              size="icon"
+              className="hover:bg-muted/50 hover:text-primary transition-all"
+              aria-label="Twitter"
+              asChild
+            >
+              <a href="https://twitter.com/cinevo" target="_blank" rel="noopener noreferrer">
+                <Twitter className="w-5 h-5" />
+              </a>
             </Button>
-            <Button variant="ghost" size="icon" className="hover:bg-muted/50">
-              <Mail className="w-5 h-5" />
+            <Button
+              variant="ghost"
+              size="icon"
+              className="hover:bg-muted/50 hover:text-primary transition-all"
+              aria-label="Email"
+              asChild
+            >
+              <a href="mailto:hello@cinevo.app">
+                <Mail className="w-5 h-5" />
+              </a>
             </Button>
           </div>
         </div>

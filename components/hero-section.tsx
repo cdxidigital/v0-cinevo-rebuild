@@ -3,6 +3,7 @@
 import { Play, Info, Star, Volume2, VolumeX } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { useState } from "react"
+import Link from "next/link"
 
 export function HeroSection() {
   const [isMuted, setIsMuted] = useState(true)
@@ -11,8 +12,8 @@ export function HeroSection() {
     <section className="relative h-[85vh] lg:h-[90vh] mt-16 lg:mt-20 overflow-hidden group transition-all duration-700">
       <div className="absolute inset-0">
         <img
-          src="/cinematic-sci-fi-futuristic-city-4k.jpg"
-          alt="Featured content"
+          src="/cinematic-sci-fi-futuristic-city-4k-dark-blue-neon.jpg"
+          alt="Quantum Odyssey - Featured Film"
           className="w-full h-full object-cover transition-transform duration-[10s] ease-out group-hover:scale-105"
         />
         <div className="absolute inset-0 bg-gradient-to-t from-background via-background/50 to-background/10" />
@@ -25,6 +26,7 @@ export function HeroSection() {
           variant="outline"
           className="gap-2 glass-effect border-border/50 bg-background/50 hover:bg-background/70 transition-all duration-300"
           onClick={() => setIsMuted(!isMuted)}
+          aria-label={isMuted ? "Unmute" : "Mute"}
         >
           {isMuted ? <VolumeX className="w-4 h-4" /> : <Volume2 className="w-4 h-4" />}
         </Button>
@@ -55,28 +57,34 @@ export function HeroSection() {
             <Button
               size="lg"
               className="gap-2 text-base px-8 h-14 font-bold bg-gradient-primary hover:opacity-90 text-background neon-glow transition-all duration-300 hover:scale-105 hover:shadow-2xl hover:shadow-primary/50"
+              asChild
             >
-              <Play className="w-5 h-5 fill-current" />
-              Play Now
+              <Link href="/watch/quantum-odyssey">
+                <Play className="w-5 h-5 fill-current" />
+                Play Now
+              </Link>
             </Button>
             <Button
               size="lg"
               className="gap-2 text-base px-8 h-14 font-bold glass-effect border-border/50 bg-transparent hover:bg-muted/30 transition-all duration-300 hover:scale-105"
+              asChild
             >
-              <Info className="w-5 h-5" />
-              More Info
+              <Link href="/movie/quantum-odyssey">
+                <Info className="w-5 h-5" />
+                More Info
+              </Link>
             </Button>
           </div>
 
           <div className="flex items-center gap-4 text-sm text-muted-foreground pt-4 font-medium animate-in fade-in duration-700 delay-500">
             <span>2024</span>
-            <span>•</span>
+            <span className="text-border">•</span>
             <span>2h 34m</span>
-            <span>•</span>
+            <span className="text-border">•</span>
             <span>Sci-Fi, Thriller</span>
-            <span>•</span>
+            <span className="text-border">•</span>
             <span className="px-3 py-1 rounded bg-primary/20 text-primary font-bold border border-primary/30">4K</span>
-            <span>•</span>
+            <span className="text-border">•</span>
             <span className="px-3 py-1 rounded bg-accent-green/20 text-accent-green font-bold border border-accent-green/30">
               HDR
             </span>

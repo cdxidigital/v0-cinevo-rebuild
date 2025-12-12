@@ -1,6 +1,7 @@
 "use client"
 
 import { Film, Tv, Sparkles, Heart } from "lucide-react"
+import Link from "next/link"
 
 const categories = [
   {
@@ -9,6 +10,7 @@ const categories = [
     count: "2,453",
     gradient: "from-primary to-primary-dark",
     subtext: "Cinema perfected",
+    href: "/movies",
   },
   {
     icon: Tv,
@@ -16,6 +18,7 @@ const categories = [
     count: "1,287",
     gradient: "from-accent-orange to-accent-red",
     subtext: "Binge-worthy stories",
+    href: "/series",
   },
   {
     icon: Sparkles,
@@ -23,6 +26,7 @@ const categories = [
     count: "342",
     gradient: "from-accent-green to-primary",
     subtext: "Exclusive content",
+    href: "/originals",
   },
   {
     icon: Heart,
@@ -30,6 +34,7 @@ const categories = [
     count: "89",
     gradient: "from-accent-red to-accent-orange",
     subtext: "Your collection",
+    href: "/library/favorites",
   },
 ]
 
@@ -45,9 +50,10 @@ export function CategoriesGrid() {
         {categories.map((category) => {
           const Icon = category.icon
           return (
-            <button
+            <Link
               key={category.title}
-              className="group relative overflow-hidden rounded-2xl h-40 lg:h-48 glossy-card hover:scale-105 transition-all duration-300 border border-border/40 hover:border-border/60 hover:neon-glow"
+              href={category.href}
+              className="group relative overflow-hidden rounded-2xl h-40 lg:h-48 glossy-card hover:scale-105 transition-all duration-300 border border-border/40 hover:border-border/60 hover:neon-glow block"
             >
               <div
                 className={`absolute inset-0 bg-gradient-to-br ${category.gradient} opacity-30 group-hover:opacity-40 transition-all duration-300`}
@@ -64,7 +70,7 @@ export function CategoriesGrid() {
                   {category.subtext}
                 </p>
               </div>
-            </button>
+            </Link>
           )
         })}
       </div>
