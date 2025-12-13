@@ -45,58 +45,55 @@ const features = [
 
 export function SmartFeatures() {
   return (
-    <section className="container mx-auto px-4 lg:px-8 py-16 lg:py-24">
-      <div className="text-center max-w-3xl mx-auto mb-12 lg:mb-16">
-        <h2 className="text-4xl sm:text-5xl lg:text-6xl font-black mb-4 text-balance tracking-tight">
-          Smarter Than Ever
-        </h2>
-        <p className="text-base sm:text-lg lg:text-xl text-muted-foreground text-pretty leading-relaxed font-medium">
+    <section className="container mx-auto px-4 lg:px-8 py-20 lg:py-28">
+      <div className="text-center max-w-3xl mx-auto mb-16 lg:mb-20">
+        <h2 className="text-5xl lg:text-6xl font-black mb-4 text-balance tracking-tight">Smarter Than Ever</h2>
+        <p className="text-xl lg:text-2xl text-muted-foreground text-pretty leading-relaxed font-medium">
           CINEVO uses cutting-edge AI and private-first technology to deliver a streaming experience that adapts to you.
+          No algorithms selling your data.
         </p>
       </div>
 
-      <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 lg:gap-8 mb-16 lg:mb-20">
+      <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8 mb-20">
         {features.map((feature) => {
           const Icon = feature.icon
           return (
             <div
               key={feature.title}
-              className="group relative rounded-xl sm:rounded-2xl p-6 sm:p-8 glossy-card hover:scale-[1.02] transition-all duration-300 border border-white/5 hover:border-[#00C1F4]/30"
+              className="group relative rounded-2xl p-8 glossy-card hover:scale-105 transition-all duration-300 border border-border/40 hover:border-primary/40 hover:neon-glow"
             >
-              <div className="mb-4 p-3 sm:p-4 rounded-xl bg-[#00C1F4]/10 border border-[#00C1F4]/20 w-fit group-hover:bg-[#00C1F4]/15 transition-colors">
-                <Icon className="w-5 h-5 sm:w-6 sm:h-6 text-[#00C1F4]" />
+              <div className="mb-4 p-4 rounded-xl bg-gradient-primary/20 border border-primary/30 w-fit group-hover:bg-gradient-primary/30 transition-colors">
+                <Icon className="w-6 h-6 text-primary" />
               </div>
-              <h3 className="text-xl sm:text-2xl font-black mb-2 sm:mb-3 text-balance">{feature.title}</h3>
-              <p className="text-muted-foreground text-sm sm:text-base leading-relaxed mb-4 font-medium">
-                {feature.description}
-              </p>
-              <div className="pt-4 border-t border-white/5">
-                <span className="text-xs sm:text-sm font-bold text-[#00C1F4]">{feature.stat}</span>
+              <h3 className="text-2xl font-black mb-3 text-balance">{feature.title}</h3>
+              <p className="text-muted-foreground text-base leading-relaxed mb-4 font-medium">{feature.description}</p>
+              <div className="pt-4 border-t border-border/40">
+                <span className="text-sm font-bold text-primary">{feature.stat}</span>
               </div>
             </div>
           )
         })}
       </div>
 
-      <div className="relative rounded-xl sm:rounded-2xl glossy-card border border-[#00C1F4]/30 p-6 sm:p-8 lg:p-12 text-center overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-br from-[#00C1F4]/10 via-transparent to-transparent" />
-        <div className="relative space-y-4 sm:space-y-6">
-          <p className="text-lg sm:text-xl font-black text-foreground">Cinema, Reinvented.</p>
-          <p className="text-sm sm:text-base lg:text-lg text-muted-foreground font-bold">
+      <div className="relative rounded-2xl glossy-card border border-primary/40 p-8 lg:p-12 text-center overflow-hidden">
+        <div className="absolute inset-0 bg-gradient-to-br from-primary/10 via-transparent to-transparent" />
+        <div className="relative space-y-6">
+          <p className="text-lg lg:text-xl font-black text-foreground mb-2">Cinema, Reinvented.</p>
+          <p className="text-base lg:text-lg text-muted-foreground font-bold">
             Better than Plex. Smarter than Netflix. Yours forever.
           </p>
-          <div className="flex flex-col sm:flex-row justify-center gap-3 sm:gap-4 pt-4">
+          <div className="flex justify-center gap-4 pt-4">
             <Button
               size="lg"
-              className="font-bold bg-[#00C1F4] text-black hover:bg-[#00C1F4]/90 transition-all duration-300 hover:scale-105 shadow-lg shadow-[#00C1F4]/30"
+              className="font-bold bg-gradient-primary text-background hover:opacity-90 transition-all duration-300 hover:scale-105 hover:shadow-lg hover:shadow-primary/50"
               asChild
             >
-              <Link href="/auth/sign-up">Get Started Free</Link>
+              <Link href="/download">Get Started Free</Link>
             </Button>
             <Button
               size="lg"
               variant="outline"
-              className="font-bold border-white/10 bg-black/30 hover:bg-white/10 transition-all duration-300"
+              className="font-bold glass-effect border-border/50 hover:bg-muted/30 transition-all duration-300 bg-transparent"
               asChild
             >
               <Link href="/features">Learn More</Link>

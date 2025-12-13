@@ -6,6 +6,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { MediaCard } from "@/components/media-card"
 import { Button } from "@/components/ui/button"
 import Link from "next/link"
+import { Plus, Film, Tv, Heart, Loader2 } from "lucide-react"
 
 interface LibraryViewProps {
   userId: string
@@ -38,60 +39,130 @@ export function LibraryView({ userId }: LibraryViewProps) {
   const favorites = media.filter((m) => m.is_favorite)
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-8">
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-3xl font-bold text-white">My Library</h1>
-          <p className="text-gray-400 mt-2">{media.length} items in your collection</p>
+          <h1 className="text-3xl lg:text-4xl font-black text-foreground">My Library</h1>
+          <p className="text-muted-foreground mt-2 font-medium">{media.length} items in your collection</p>
         </div>
-        <Link href="/dashboard/import">
-          <Button className="bg-gradient-to-r from-cyan-500 to-purple-500 hover:from-cyan-600 hover:to-purple-600">
+        <Button className="gap-2 bg-gradient-primary hover:opacity-90 text-background font-bold" asChild>
+          <Link href="/dashboard/import">
+            <Plus className="w-4 h-4" />
             Add Media
-          </Button>
-        </Link>
+          </Link>
+        </Button>
       </div>
 
       {loading ? (
-        <div className="text-center text-gray-400 py-12">Loading your library...</div>
+        <div className="flex items-center justify-center py-20">
+          <Loader2 className="w-8 h-8 animate-spin text-primary" />
+          <span className="ml-3 text-muted-foreground font-medium">Loading your library...</span>
+        </div>
       ) : media.length === 0 ? (
-        <div className="bg-slate-800/50 border border-purple-500/20 rounded-lg p-12 text-center">
-          <h3 className="text-xl text-white mb-2">Your library is empty</h3>
-          <p className="text-gray-400 mb-4">Start by importing media from your server or local files</p>
-          <Link href="/dashboard/import">
-            <Button className="bg-gradient-to-r from-cyan-500 to-purple-500">Import Now</Button>
-          </Link>
+        <div className="bg-card/50 border border-border/40 rounded-xl p-12 text-center glass-effect">
+          <Film className="w-16 h-16 mx-auto mb-4 text-muted-foreground/50" />
+          <h3 className="text-xl font-bold text-foreground mb-2">Your library is empty</h3>
+          <p className="text-muted-foreground mb-6 max-w-md mx-auto">
+            Start by importing media from your server, local files, or streaming services
+          </p>
+          <Button className="gap-2 bg-gradient-primary hover:opacity-90 text-background font-bold" asChild>
+            <Link href="/dashboard/import">
+              <Plus className="w-4 h-4" />
+              Import Now
+            </Link>
+          </Button>
         </div>
       ) : (
         <Tabs defaultValue="all" className="w-full">
-          <TabsList className="bg-slate-800/50 border border-purple-500/20">
-            <TabsTrigger value="all">All ({media.length})</TabsTrigger>
-            <TabsTrigger value="movies">Movies ({movies.length})</TabsTrigger>
-            <TabsTrigger value="series">Series ({series.length})</TabsTrigger>
-            <TabsTrigger value="favorites">Favorites ({favorites.length})</TabsTrigger>
+          <TabsList className="bg-card/50 border border-border/40 p-1">
+            <TabsTrigger
+              value="all"
+              className="gap-2 data-[state=active]:bg-primary data-[state=active]:text-background"
+            >
+              <Film className="w-4 h-4" />
+              All ({media.length})
+            </TabsTrigger>
+            <TabsTrigger
+              value="movies"
+              className="gap-2 data-[state=active]:bg-primary data-[state=active]:text-background"
+            >
+              <Film className="w-4 h-4" />
+              Movies ({movies.length})
+            </TabsTrigger>
+            <TabsTrigger
+              value="series"
+              className="gap-2 data-[state=active]:bg-primary data-[state=active]:text-background"
+            >
+              <Tv className="w-4 h-4" />
+              Series ({series.length})
+            </TabsTrigger>
+            <TabsTrigger
+              value="favorites"
+              className="gap-2 data-[state=active]:bg-primary data-[state=active]:text-background"
+            >
+              <Heart className="w-4 h-4" />
+              Favorites ({favorites.length})
+            </TabsTrigger>
           </TabsList>
 
-          <TabsContent value="all" className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 mt-6">
-            {media.map((m) => (
-              <MediaCard key={m.id} media={m} />
-            ))}
+          <TabsContent value="all" className="mt-8">
+            <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 xl:grid-cols-6 gap-4 lg:gap-6">
+              {media.map((m) => (
+                <MediaCard
+                  key={m.id}
+                  media={m}
+                  title={m.title}
+                  year={m.year}
+                  rating={m.rating || 0}
+                  image={m.poster_url || ""}
+                />
+              ))}
+            </div>
           </TabsContent>
 
-          <TabsContent value="movies" className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 mt-6">
-            {movies.map((m) => (
-              <MediaCard key={m.id} media={m} />
-            ))}
+          <TabsContent value="movies" className="mt-8">
+            <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 xl:grid-cols-6 gap-4 lg:gap-6">
+              {movies.map((m) => (
+                <MediaCard
+                  key={m.id}
+                  media={m}
+                  title={m.title}
+                  year={m.year}
+                  rating={m.rating || 0}
+                  image={m.poster_url || ""}
+                />
+              ))}
+            </div>
           </TabsContent>
 
-          <TabsContent value="series" className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 mt-6">
-            {series.map((m) => (
-              <MediaCard key={m.id} media={m} />
-            ))}
+          <TabsContent value="series" className="mt-8">
+            <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 xl:grid-cols-6 gap-4 lg:gap-6">
+              {series.map((m) => (
+                <MediaCard
+                  key={m.id}
+                  media={m}
+                  title={m.title}
+                  year={m.year}
+                  rating={m.rating || 0}
+                  image={m.poster_url || ""}
+                />
+              ))}
+            </div>
           </TabsContent>
 
-          <TabsContent value="favorites" className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 mt-6">
-            {favorites.map((m) => (
-              <MediaCard key={m.id} media={m} />
-            ))}
+          <TabsContent value="favorites" className="mt-8">
+            <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 xl:grid-cols-6 gap-4 lg:gap-6">
+              {favorites.map((m) => (
+                <MediaCard
+                  key={m.id}
+                  media={m}
+                  title={m.title}
+                  year={m.year}
+                  rating={m.rating || 0}
+                  image={m.poster_url || ""}
+                />
+              ))}
+            </div>
           </TabsContent>
         </Tabs>
       )}
