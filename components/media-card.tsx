@@ -23,16 +23,18 @@ export function MediaCard({ id, title, year, rating, image, premium }: MediaCard
     .replace(/\s+/g, "-")
     .replace(/[^a-z0-9-]/g, "")
 
+  const imageUrl = `/placeholder.svg?height=600&width=400&query=${encodeURIComponent(image + " movie poster cinematic")}`
+
   return (
     <div
-      className="group relative rounded-xl overflow-hidden cursor-pointer transition-all duration-500 ease-out hover:scale-[1.08] hover:z-30 flex-shrink-0"
+      className="group relative rounded-xl overflow-hidden cursor-pointer transition-all duration-500 ease-out hover:scale-[1.05] hover:z-30 flex-shrink-0"
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
     >
       <Link href={`/movie/${slug}`} className="block">
         <div className="aspect-[2/3] relative bg-card/50 rounded-xl overflow-hidden border border-border/30 shadow-lg group-hover:shadow-2xl group-hover:shadow-primary/20 transition-all duration-500">
           <img
-            src={`/.jpg?height=600&width=400&query=${encodeURIComponent(image)}`}
+            src={imageUrl || "/placeholder.svg"}
             alt={title}
             className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-110"
           />
@@ -46,16 +48,16 @@ export function MediaCard({ id, title, year, rating, image, premium }: MediaCard
                 </h3>
                 <div className="flex items-center gap-2 text-xs lg:text-sm text-gray-300 font-medium">
                   <span>{year}</span>
-                  <span>•</span>
+                  <span className="text-gray-500">•</span>
                   <div className="flex items-center gap-1">
-                    <Star className="w-3 h-3 fill-accent-orange text-accent-orange drop-shadow-sm" />
+                    <Star className="w-3 h-3 fill-amber-500 text-amber-500 drop-shadow-sm" />
                     <span className="text-white font-bold">{rating}</span>
                   </div>
                 </div>
                 <div className="flex items-center gap-2 pt-2">
                   <Button
                     size="sm"
-                    className="flex-1 h-9 text-xs gap-1.5 font-bold bg-gradient-primary text-background hover:opacity-90 transition-all duration-300 hover:shadow-lg hover:shadow-primary/50"
+                    className="flex-1 h-9 text-xs gap-1.5 font-bold bg-[#00C1F4] text-black hover:bg-[#00C1F4]/90 transition-all duration-300 hover:shadow-lg hover:shadow-[#00C1F4]/50"
                     asChild
                   >
                     <Link href={`/watch/${slug}`} onClick={(e) => e.stopPropagation()}>
@@ -65,7 +67,8 @@ export function MediaCard({ id, title, year, rating, image, premium }: MediaCard
                   </Button>
                   <Button
                     size="sm"
-                    className="h-9 w-9 p-0 glass-effect border-border/50 bg-background/40 hover:bg-muted/50 transition-all duration-300"
+                    variant="outline"
+                    className="h-9 w-9 p-0 border-white/20 bg-black/40 hover:bg-white/20 transition-all duration-300"
                     onClick={(e) => {
                       e.preventDefault()
                       e.stopPropagation()
@@ -73,7 +76,7 @@ export function MediaCard({ id, title, year, rating, image, premium }: MediaCard
                     }}
                     aria-label={isAdded ? "Remove from library" : "Add to library"}
                   >
-                    {isAdded ? <Check className="w-4 h-4 text-accent-green" /> : <Plus className="w-4 h-4" />}
+                    {isAdded ? <Check className="w-4 h-4 text-emerald-400" /> : <Plus className="w-4 h-4 text-white" />}
                   </Button>
                 </div>
               </div>
@@ -83,7 +86,7 @@ export function MediaCard({ id, title, year, rating, image, premium }: MediaCard
       </Link>
 
       {premium && (
-        <div className="absolute top-3 right-3 px-2.5 py-1 rounded-lg bg-gradient-primary text-background text-xs font-black shadow-lg shadow-primary/30 pointer-events-none">
+        <div className="absolute top-3 right-3 px-2.5 py-1 rounded-lg bg-[#00C1F4] text-black text-xs font-black shadow-lg shadow-[#00C1F4]/30 pointer-events-none">
           PREMIUM
         </div>
       )}
