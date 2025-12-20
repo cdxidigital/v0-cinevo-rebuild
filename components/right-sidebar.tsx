@@ -7,19 +7,16 @@ import { Users, MessageCircle, Gift, Clock, Library } from "lucide-react"
 const friendActivity = [
   {
     name: "Alex Johnson",
-    avatar: "/professional-man-avatar.png",
     watching: "Interstellar",
     status: "Watching now",
   },
   {
     name: "Sarah Chen",
-    avatar: "/professional-woman-avatar.png",
     watching: "The Bear S3",
     status: "Episode 4",
   },
   {
     name: "Mike Williams",
-    avatar: "/casual-man-avatar.png",
     watching: null,
     status: "Online",
   },
@@ -60,19 +57,21 @@ export function RightSidebar() {
   const [user] = useState({
     name: "Jonathan Mitchell",
     title: "Cinema Enthusiast",
-    avatar: "/professional-man-headshot.png",
   })
+
+  const initials = user.name
+    .split(" ")
+    .map((n) => n[0])
+    .join("")
 
   return (
     <aside className="w-72 bg-card/50 border-l border-border/50 flex-col h-full hidden xl:flex overflow-y-auto hide-scrollbar">
       {/* User Profile */}
       <div className="p-4 border-b border-border/30">
         <div className="flex items-center gap-3">
-          <img
-            src={user.avatar || "/placeholder.svg"}
-            alt={user.name}
-            className="w-12 h-12 rounded-full object-cover ring-2 ring-[#00c1f4]/30"
-          />
+          <div className="w-12 h-12 rounded-full bg-gradient-to-br from-[#00c1f4] to-[#13b97e] flex items-center justify-center ring-2 ring-[#00c1f4]/30">
+            <span className="text-sm font-bold text-background">{initials}</span>
+          </div>
           <div className="flex-1 min-w-0">
             <h4 className="font-semibold text-sm truncate">{user.name}</h4>
             <p className="text-xs text-[#00c1f4]">{user.title}</p>
@@ -84,28 +83,32 @@ export function RightSidebar() {
       <div className="p-4 border-b border-border/30">
         <h3 className="text-xs font-semibold text-muted-foreground uppercase tracking-wider mb-3">Friend Activity</h3>
         <div className="space-y-3">
-          {friendActivity.map((friend, i) => (
-            <div key={i} className="flex items-center gap-3">
-              <div className="relative">
-                <img
-                  src={friend.avatar || "/placeholder.svg"}
-                  alt={friend.name}
-                  className="w-10 h-10 rounded-full object-cover"
-                />
-                <div
-                  className={`absolute bottom-0 right-0 w-3 h-3 rounded-full border-2 border-card ${friend.watching ? "bg-[#13b97e]" : "bg-muted-foreground"}`}
-                />
+          {friendActivity.map((friend, i) => {
+            const friendInitials = friend.name
+              .split(" ")
+              .map((n) => n[0])
+              .join("")
+            return (
+              <div key={i} className="flex items-center gap-3">
+                <div className="relative">
+                  <div className="w-10 h-10 rounded-full bg-secondary flex items-center justify-center">
+                    <span className="text-xs font-medium">{friendInitials}</span>
+                  </div>
+                  <div
+                    className={`absolute bottom-0 right-0 w-3 h-3 rounded-full border-2 border-card ${friend.watching ? "bg-[#13b97e]" : "bg-muted-foreground"}`}
+                  />
+                </div>
+                <div className="flex-1 min-w-0">
+                  <p className="text-sm font-medium truncate">{friend.name}</p>
+                  {friend.watching ? (
+                    <p className="text-xs text-[#00c1f4] truncate">{friend.watching}</p>
+                  ) : (
+                    <p className="text-xs text-muted-foreground">{friend.status}</p>
+                  )}
+                </div>
               </div>
-              <div className="flex-1 min-w-0">
-                <p className="text-sm font-medium truncate">{friend.name}</p>
-                {friend.watching ? (
-                  <p className="text-xs text-[#00c1f4] truncate">{friend.watching}</p>
-                ) : (
-                  <p className="text-xs text-muted-foreground">{friend.status}</p>
-                )}
-              </div>
-            </div>
-          ))}
+            )
+          })}
         </div>
         <Button variant="outline" className="w-full mt-4 border-border/50 hover:bg-secondary bg-transparent">
           <Users className="w-4 h-4 mr-2" />

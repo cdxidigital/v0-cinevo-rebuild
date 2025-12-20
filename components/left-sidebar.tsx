@@ -43,14 +43,15 @@ const library = [
 
 export function LeftSidebar() {
   const pathname = usePathname()
-  const [nowPlaying] = useState({
+  const [imageError, setImageError] = useState(false)
+  const nowPlaying = {
     title: "Dune: Part Two",
     subtitle: "2024 • Sci-Fi Epic",
     image: "/dune-desert-sci-fi-movie-poster.jpg",
-  })
+  }
 
   return (
-    <aside className="w-64 sidebar-gradient border-r border-border/50 flex flex-col h-full hidden lg:flex">
+    <aside className="w-64 sidebar-gradient border-r border-border/50 flex-col h-full hidden lg:flex">
       {/* Logo */}
       <div className="p-4 border-b border-border/30">
         <Link href="/">
@@ -80,7 +81,9 @@ export function LeftSidebar() {
 
       {/* Made For You Button */}
       <div className="px-4 py-4">
-        <Button className="w-full gradient-cyan-green text-background font-bold rounded-full h-10">Made For You</Button>
+        <Button className="w-full gradient-cyan-green text-background font-bold rounded-full h-10 hover:opacity-90 transition-opacity">
+          Made For You
+        </Button>
       </div>
 
       {/* Quick Access */}
@@ -109,7 +112,7 @@ export function LeftSidebar() {
       </div>
 
       {/* Your Library */}
-      <div className="px-4 py-2 flex-1">
+      <div className="px-4 py-2 flex-1 overflow-y-auto hide-scrollbar">
         <h3 className="text-xs font-semibold text-muted-foreground uppercase tracking-wider mb-2">Your Library</h3>
         <nav className="space-y-1">
           {library.map((item) => {
@@ -145,9 +148,10 @@ export function LeftSidebar() {
       <div className="p-4 border-t border-border/30">
         <div className="relative rounded-xl overflow-hidden aspect-square group cursor-pointer">
           <img
-            src={nowPlaying.image || "/placeholder.svg"}
+            src={imageError ? "/placeholder.svg?height=200&width=200&query=Dune" : nowPlaying.image}
             alt={nowPlaying.title}
             className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+            onError={() => setImageError(true)}
           />
           <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent" />
           <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">

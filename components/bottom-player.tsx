@@ -13,12 +13,17 @@ import {
   Plus,
   Shuffle,
   Repeat,
+  Menu,
 } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Slider } from "@/components/ui/slider"
 import { CinevoLogo } from "@/components/cinevo-logo"
 
-export function BottomPlayer() {
+interface BottomPlayerProps {
+  onMenuClick?: () => void
+}
+
+export function BottomPlayer({ onMenuClick }: BottomPlayerProps) {
   const [isPlaying, setIsPlaying] = useState(false)
   const [isMuted, setIsMuted] = useState(false)
   const [progress, setProgress] = useState(35)
@@ -35,9 +40,22 @@ export function BottomPlayer() {
 
   return (
     <div className="h-20 bg-card/95 backdrop-blur-xl border-t border-border/50 flex items-center px-4 gap-4">
+      <Button
+        variant="ghost"
+        size="icon"
+        className="h-8 w-8 lg:hidden text-muted-foreground hover:text-foreground shrink-0"
+        onClick={onMenuClick}
+      >
+        <Menu className="w-5 h-5" />
+      </Button>
+
       {/* Current Media Info */}
-      <div className="flex items-center gap-3 w-64 min-w-0">
-        <Button variant="ghost" size="icon" className="h-8 w-8 text-muted-foreground hover:text-foreground shrink-0">
+      <div className="flex items-center gap-3 w-48 lg:w-64 min-w-0">
+        <Button
+          variant="ghost"
+          size="icon"
+          className="h-8 w-8 text-muted-foreground hover:text-foreground shrink-0 hidden sm:flex"
+        >
           <Plus className="w-4 h-4" />
         </Button>
 
@@ -49,13 +67,13 @@ export function BottomPlayer() {
 
         <div className="min-w-0 flex-1">
           <h4 className="text-sm font-semibold truncate">{currentMedia.title}</h4>
-          <p className="text-xs text-muted-foreground truncate">{currentMedia.subtitle}</p>
+          <p className="text-xs text-muted-foreground truncate hidden sm:block">{currentMedia.subtitle}</p>
         </div>
 
         <Button
           variant="ghost"
           size="icon"
-          className={`h-8 w-8 shrink-0 ${isLiked ? "text-[#ed4133]" : "text-muted-foreground hover:text-foreground"}`}
+          className={`h-8 w-8 shrink-0 hidden sm:flex ${isLiked ? "text-[#ed4133]" : "text-muted-foreground hover:text-foreground"}`}
           onClick={() => setIsLiked(!isLiked)}
         >
           <Heart className={`w-4 h-4 ${isLiked ? "fill-current" : ""}`} />
@@ -64,8 +82,12 @@ export function BottomPlayer() {
 
       {/* Playback Controls */}
       <div className="flex-1 flex flex-col items-center gap-1 max-w-2xl">
-        <div className="flex items-center gap-4">
-          <Button variant="ghost" size="icon" className="h-8 w-8 text-muted-foreground hover:text-foreground">
+        <div className="flex items-center gap-2 sm:gap-4">
+          <Button
+            variant="ghost"
+            size="icon"
+            className="h-8 w-8 text-muted-foreground hover:text-foreground hidden sm:flex"
+          >
             <Shuffle className="w-4 h-4" />
           </Button>
 
@@ -85,31 +107,37 @@ export function BottomPlayer() {
             <SkipForward className="w-5 h-5" />
           </Button>
 
-          <Button variant="ghost" size="icon" className="h-8 w-8 text-muted-foreground hover:text-foreground">
+          <Button
+            variant="ghost"
+            size="icon"
+            className="h-8 w-8 text-muted-foreground hover:text-foreground hidden sm:flex"
+          >
             <Repeat className="w-4 h-4" />
           </Button>
         </div>
 
         {/* Progress Bar */}
         <div className="flex items-center gap-2 w-full">
-          <span className="text-xs text-muted-foreground w-12 text-right">{currentMedia.current}</span>
+          <span className="text-xs text-muted-foreground w-10 sm:w-12 text-right hidden sm:block">
+            {currentMedia.current}
+          </span>
           <Slider
             value={[progress]}
             onValueChange={(value) => setProgress(value[0])}
             max={100}
             step={0.1}
-            className="flex-1 [&_[role=slider]]:h-3 [&_[role=slider]]:w-3 [&_[role=slider]]:border-0 [&_[role=slider]]:bg-white [&_.bg-primary]:bg-[#00c1f4]"
+            className="flex-1 [&_[role=slider]]:h-3 [&_[role=slider]]:w-3 [&_[role=slider]]:border-0 [&_[role=slider]]:bg-white [&>span:first-child>span]:bg-[#00c1f4]"
           />
-          <span className="text-xs text-muted-foreground w-12">{currentMedia.duration}</span>
+          <span className="text-xs text-muted-foreground w-10 sm:w-12 hidden sm:block">{currentMedia.duration}</span>
         </div>
       </div>
 
       {/* Volume & Extra Controls */}
-      <div className="flex items-center gap-3 w-48 justify-end">
+      <div className="flex items-center gap-2 sm:gap-3 w-auto sm:w-48 justify-end">
         <Button
           variant="ghost"
           size="icon"
-          className="h-8 w-8 text-muted-foreground hover:text-foreground"
+          className="h-8 w-8 text-muted-foreground hover:text-foreground hidden sm:flex"
           onClick={() => setIsMuted(!isMuted)}
         >
           {isMuted ? <VolumeX className="w-4 h-4" /> : <Volume2 className="w-4 h-4" />}
@@ -122,14 +150,14 @@ export function BottomPlayer() {
             if (value[0] > 0) setIsMuted(false)
           }}
           max={100}
-          className="w-24 [&_[role=slider]]:h-3 [&_[role=slider]]:w-3 [&_[role=slider]]:border-0 [&_[role=slider]]:bg-white [&_.bg-primary]:bg-white"
+          className="w-20 hidden md:flex [&_[role=slider]]:h-3 [&_[role=slider]]:w-3 [&_[role=slider]]:border-0 [&_[role=slider]]:bg-white [&>span:first-child>span]:bg-white"
         />
 
         <Button variant="ghost" size="icon" className="h-8 w-8 text-muted-foreground hover:text-foreground">
           <Maximize2 className="w-4 h-4" />
         </Button>
 
-        <div className="ml-2 hidden sm:block">
+        <div className="ml-2 hidden lg:block">
           <CinevoLogo size="sm" variant="dark" />
         </div>
       </div>

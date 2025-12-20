@@ -1,5 +1,6 @@
 "use client"
 
+import { useState } from "react"
 import { useRouter } from "next/navigation"
 import { Play } from "lucide-react"
 
@@ -14,19 +15,23 @@ interface ContentCardProps {
 
 export function ContentCard({ id, title, description, image, followers, badge }: ContentCardProps) {
   const router = useRouter()
+  const [imageError, setImageError] = useState(false)
 
   const slug = title
     .toLowerCase()
     .replace(/\s+/g, "-")
     .replace(/[^a-z0-9-]/g, "")
 
+  const imageSrc = imageError ? `/placeholder.svg?height=200&width=200&query=${encodeURIComponent(title)}` : image
+
   return (
-    <div className="group flex-shrink-0 w-48 cursor-pointer" onClick={() => router.push(`/movie/${slug}`)}>
-      <div className="relative aspect-square rounded-xl overflow-hidden mb-3 bg-card">
+    <div className="group flex-shrink-0 w-44 sm:w-48 cursor-pointer" onClick={() => router.push(`/movie/${slug}`)}>
+      <div className="relative aspect-square rounded-xl overflow-hidden mb-3 bg-secondary">
         <img
-          src={image || "/placeholder.svg"}
+          src={imageSrc || "/placeholder.svg"}
           alt={title}
           className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+          onError={() => setImageError(true)}
         />
         {badge && (
           <div className="absolute top-2 left-2 px-2 py-0.5 rounded text-xs font-bold bg-[#00c1f4] text-background">

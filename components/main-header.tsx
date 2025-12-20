@@ -1,7 +1,6 @@
 "use client"
 
 import type React from "react"
-
 import { useState } from "react"
 import { ChevronLeft, ChevronRight, Search, Bell, Settings } from "lucide-react"
 import { Button } from "@/components/ui/button"
@@ -20,8 +19,10 @@ export function MainHeader() {
     }
   }
 
+  const userInitials = "JM"
+
   return (
-    <header className="sticky top-0 z-40 flex items-center justify-between gap-4 px-6 py-4 bg-background/80 backdrop-blur-xl border-b border-border/30">
+    <header className="sticky top-0 z-40 flex items-center justify-between gap-4 px-4 sm:px-6 py-4 bg-background/80 backdrop-blur-xl border-b border-border/30">
       {/* Navigation Arrows */}
       <div className="flex items-center gap-2">
         <Button
@@ -35,7 +36,7 @@ export function MainHeader() {
         <Button
           variant="ghost"
           size="icon"
-          className="h-8 w-8 rounded-full bg-secondary/80 hover:bg-secondary"
+          className="h-8 w-8 rounded-full bg-secondary/80 hover:bg-secondary hidden sm:flex"
           onClick={() => router.forward()}
         >
           <ChevronRight className="w-4 h-4" />
@@ -48,7 +49,7 @@ export function MainHeader() {
           <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
           <Input
             type="search"
-            placeholder="Search movies, series, or people..."
+            placeholder="Search movies, series..."
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             className="pl-10 bg-secondary/50 border-border/50 rounded-full h-10 focus:bg-secondary focus:border-[#00c1f4]/50"
@@ -57,7 +58,7 @@ export function MainHeader() {
       </form>
 
       {/* Right Side */}
-      <div className="flex items-center gap-3">
+      <div className="flex items-center gap-2 sm:gap-3">
         <div className="hidden md:block">
           <CinevoLogo size="sm" variant="dark" />
         </div>
@@ -66,15 +67,17 @@ export function MainHeader() {
           <Bell className="w-5 h-5" />
         </Button>
 
-        <Button variant="ghost" size="icon" className="h-9 w-9 text-muted-foreground hover:text-foreground">
+        <Button
+          variant="ghost"
+          size="icon"
+          className="h-9 w-9 text-muted-foreground hover:text-foreground hidden sm:flex"
+        >
           <Settings className="w-5 h-5" />
         </Button>
 
-        <img
-          src="/professional-man-headshot.png"
-          alt="Profile"
-          className="w-9 h-9 rounded-full object-cover ring-2 ring-border cursor-pointer hover:ring-[#00c1f4]/50 transition-all"
-        />
+        <div className="w-9 h-9 rounded-full bg-gradient-to-br from-[#00c1f4] to-[#13b97e] flex items-center justify-center cursor-pointer ring-2 ring-border hover:ring-[#00c1f4]/50 transition-all">
+          <span className="text-xs font-bold text-background">{userInitials}</span>
+        </div>
       </div>
     </header>
   )

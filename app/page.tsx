@@ -103,14 +103,14 @@ const actionContent = [
     id: 14,
     title: "Spy Thrillers",
     description: "Espionage, intrigue, and international mystery.",
-    image: "/placeholder.svg?height=200&width=200",
+    image: "/cinematic-sci-fi-futuristic-city-4k-dark-blue-neon.jpg",
     followers: 234567,
   },
   {
     id: 15,
     title: "War Epics",
     description: "Historic battles and military drama.",
-    image: "/placeholder.svg?height=200&width=200",
+    image: "/cinematic-sci-fi-movie-scene-futuristic-city.jpg",
     followers: 178456,
   },
 ]
