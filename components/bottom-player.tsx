@@ -1,0 +1,137 @@
+"use client"
+
+import { useState } from "react"
+import {
+  Play,
+  Pause,
+  SkipBack,
+  SkipForward,
+  Volume2,
+  VolumeX,
+  Maximize2,
+  Heart,
+  Plus,
+  Shuffle,
+  Repeat,
+} from "lucide-react"
+import { Button } from "@/components/ui/button"
+import { Slider } from "@/components/ui/slider"
+import { CinevoLogo } from "@/components/cinevo-logo"
+
+export function BottomPlayer() {
+  const [isPlaying, setIsPlaying] = useState(false)
+  const [isMuted, setIsMuted] = useState(false)
+  const [progress, setProgress] = useState(35)
+  const [volume, setVolume] = useState(75)
+  const [isLiked, setIsLiked] = useState(false)
+
+  const currentMedia = {
+    title: "Dune: Part Two",
+    subtitle: "2024 • Denis Villeneuve",
+    duration: "2:46:32",
+    current: "0:58:14",
+  }
+
+  return (
+    <div className="h-[72px] bg-card/95 backdrop-blur-xl border-t border-border/50 flex items-center px-4 gap-4">
+      {/* Current Media Info */}
+      <div className="flex items-center gap-3 w-56 min-w-0">
+        <Button variant="ghost" size="icon" className="h-7 w-7 text-muted-foreground hover:text-foreground shrink-0">
+          <Plus className="w-4 h-4" />
+        </Button>
+
+        <img
+          src="/dune-movie-desert.jpg"
+          alt={currentMedia.title}
+          className="w-11 h-11 rounded-lg object-cover shrink-0"
+        />
+
+        <div className="min-w-0 flex-1">
+          <h4 className="text-sm font-semibold truncate">{currentMedia.title}</h4>
+          <p className="text-xs text-muted-foreground truncate">{currentMedia.subtitle}</p>
+        </div>
+
+        <Button
+          variant="ghost"
+          size="icon"
+          className={`h-7 w-7 shrink-0 ${isLiked ? "text-[#ed4133]" : "text-muted-foreground hover:text-foreground"}`}
+          onClick={() => setIsLiked(!isLiked)}
+        >
+          <Heart className={`w-4 h-4 ${isLiked ? "fill-current" : ""}`} />
+        </Button>
+      </div>
+
+      {/* Playback Controls */}
+      <div className="flex-1 flex flex-col items-center gap-1 max-w-xl">
+        <div className="flex items-center gap-3">
+          <Button variant="ghost" size="icon" className="h-7 w-7 text-muted-foreground hover:text-foreground">
+            <Shuffle className="w-3.5 h-3.5" />
+          </Button>
+
+          <Button variant="ghost" size="icon" className="h-8 w-8 text-foreground hover:text-[#00c1f4]">
+            <SkipBack className="w-4 h-4" />
+          </Button>
+
+          <Button
+            size="icon"
+            className="h-9 w-9 rounded-full bg-white text-background hover:bg-white/90 hover:scale-105 transition-transform"
+            onClick={() => setIsPlaying(!isPlaying)}
+          >
+            {isPlaying ? <Pause className="w-4 h-4 fill-current" /> : <Play className="w-4 h-4 fill-current ml-0.5" />}
+          </Button>
+
+          <Button variant="ghost" size="icon" className="h-8 w-8 text-foreground hover:text-[#00c1f4]">
+            <SkipForward className="w-4 h-4" />
+          </Button>
+
+          <Button variant="ghost" size="icon" className="h-7 w-7 text-muted-foreground hover:text-foreground">
+            <Repeat className="w-3.5 h-3.5" />
+          </Button>
+        </div>
+
+        {/* Progress Bar */}
+        <div className="flex items-center gap-2 w-full">
+          <span className="text-[11px] text-muted-foreground w-11 text-right tabular-nums">{currentMedia.current}</span>
+          <Slider
+            value={[progress]}
+            onValueChange={(value) => setProgress(value[0])}
+            max={100}
+            step={0.1}
+            className="flex-1 [&_[role=slider]]:h-3 [&_[role=slider]]:w-3 [&_[role=slider]]:border-0 [&_[role=slider]]:bg-white [&_.bg-primary]:bg-[#00c1f4]"
+          />
+          <span className="text-[11px] text-muted-foreground w-11 tabular-nums">{currentMedia.duration}</span>
+        </div>
+      </div>
+
+      {/* Volume & Extra Controls */}
+      <div className="flex items-center gap-2 w-44 justify-end">
+        <Button
+          variant="ghost"
+          size="icon"
+          className="h-7 w-7 text-muted-foreground hover:text-foreground"
+          onClick={() => setIsMuted(!isMuted)}
+        >
+          {isMuted ? <VolumeX className="w-4 h-4" /> : <Volume2 className="w-4 h-4" />}
+        </Button>
+
+        <Slider
+          value={[isMuted ? 0 : volume]}
+          onValueChange={(value) => {
+            setVolume(value[0])
+            if (value[0] > 0) setIsMuted(false)
+          }}
+          max={100}
+          className="w-20 [&_[role=slider]]:h-3 [&_[role=slider]]:w-3 [&_[role=slider]]:border-0 [&_[role=slider]]:bg-white [&_.bg-primary]:bg-white"
+        />
+
+        <Button variant="ghost" size="icon" className="h-7 w-7 text-muted-foreground hover:text-foreground">
+          <Maximize2 className="w-4 h-4" />
+        </Button>
+
+        <div className="ml-2 hidden sm:block">
+          <CinevoLogo size="sm" variant="dark" />
+        </div>
+      </div>
+    </div>
+  )
+}
