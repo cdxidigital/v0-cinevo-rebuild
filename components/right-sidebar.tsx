@@ -7,16 +7,19 @@ import { Users, MessageCircle, Gift, Clock, Library } from "lucide-react"
 const friendActivity = [
   {
     name: "Alex Johnson",
+    avatar: "/professional-man-avatar.png",
     watching: "Interstellar",
     status: "Watching now",
   },
   {
     name: "Sarah Chen",
+    avatar: "/professional-woman-avatar.png",
     watching: "The Bear S3",
     status: "Episode 4",
   },
   {
     name: "Mike Williams",
+    avatar: "/casual-man-avatar.png",
     watching: null,
     status: "Online",
   },
@@ -57,17 +60,18 @@ export function RightSidebar() {
   const [user] = useState({
     name: "Jonathan Mitchell",
     title: "Cinema Enthusiast",
+    avatar: "/professional-man-headshot.png",
   })
 
   return (
-    <aside className="w-64 bg-card/50 border-l border-border/50 flex-col h-full hidden xl:flex overflow-y-auto hide-scrollbar">
+    <aside className="w-72 bg-card/50 border-l border-border/50 flex-col h-full hidden xl:flex overflow-y-auto hide-scrollbar">
       {/* User Profile */}
       <div className="p-4 border-b border-border/30">
         <div className="flex items-center gap-3">
           <img
-            src="/professional-man-avatar.png"
+            src={user.avatar || "/placeholder.svg"}
             alt={user.name}
-            className="w-11 h-11 rounded-full object-cover ring-2 ring-[#00c1f4]/30"
+            className="w-12 h-12 rounded-full object-cover ring-2 ring-[#00c1f4]/30"
           />
           <div className="flex-1 min-w-0">
             <h4 className="font-semibold text-sm truncate">{user.name}</h4>
@@ -78,20 +82,18 @@ export function RightSidebar() {
 
       {/* Friend Activity */}
       <div className="p-4 border-b border-border/30">
-        <h3 className="text-[11px] font-semibold text-muted-foreground uppercase tracking-wider mb-3">
-          Friend Activity
-        </h3>
+        <h3 className="text-xs font-semibold text-muted-foreground uppercase tracking-wider mb-3">Friend Activity</h3>
         <div className="space-y-3">
           {friendActivity.map((friend, i) => (
             <div key={i} className="flex items-center gap-3">
               <div className="relative">
                 <img
-                  src={`/diverse-avatars.png?height=40&width=40&query=avatar+${friend.name.split(" ")[0].toLowerCase()}`}
+                  src={friend.avatar || "/placeholder.svg"}
                   alt={friend.name}
-                  className="w-9 h-9 rounded-full object-cover"
+                  className="w-10 h-10 rounded-full object-cover"
                 />
                 <div
-                  className={`absolute bottom-0 right-0 w-2.5 h-2.5 rounded-full border-2 border-card ${friend.watching ? "bg-[#13b97e]" : "bg-muted-foreground"}`}
+                  className={`absolute bottom-0 right-0 w-3 h-3 rounded-full border-2 border-card ${friend.watching ? "bg-[#13b97e]" : "bg-muted-foreground"}`}
                 />
               </div>
               <div className="flex-1 min-w-0">
@@ -105,34 +107,28 @@ export function RightSidebar() {
             </div>
           ))}
         </div>
-        <Button
-          variant="outline"
-          size="sm"
-          className="w-full mt-4 border-border/50 hover:bg-secondary bg-transparent h-8 text-xs"
-        >
-          <Users className="w-3.5 h-3.5 mr-2" />
+        <Button variant="outline" className="w-full mt-4 border-border/50 hover:bg-secondary bg-transparent">
+          <Users className="w-4 h-4 mr-2" />
           Find Friends
         </Button>
       </div>
 
       {/* Quick Actions */}
       <div className="p-4 flex-1">
-        <div className="space-y-2.5">
+        <div className="space-y-3">
           {quickActions.map((action, i) => (
             <div
               key={i}
-              className="flex items-center gap-3 p-2.5 rounded-xl bg-secondary/50 hover:bg-secondary transition-colors cursor-pointer"
+              className="flex items-center gap-3 p-3 rounded-xl bg-secondary/50 hover:bg-secondary transition-colors cursor-pointer"
             >
-              <div className="w-9 h-9 rounded-lg bg-card flex items-center justify-center">
-                <action.icon className="w-4 h-4 text-muted-foreground" />
+              <div className="w-10 h-10 rounded-lg bg-card flex items-center justify-center">
+                <action.icon className="w-5 h-5 text-muted-foreground" />
               </div>
               <div className="flex-1 min-w-0">
                 <p className="text-sm font-medium truncate">{action.title}</p>
-                <p className="text-[11px] text-muted-foreground truncate">{action.subtitle}</p>
+                <p className="text-xs text-muted-foreground truncate">{action.subtitle}</p>
               </div>
-              <span className={`px-2 py-0.5 rounded text-[10px] font-bold text-white ${action.color}`}>
-                {action.label}
-              </span>
+              <span className={`px-2 py-1 rounded text-xs font-bold text-white ${action.color}`}>{action.label}</span>
             </div>
           ))}
         </div>

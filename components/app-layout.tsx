@@ -18,9 +18,9 @@ export function AppLayout({ children }: AppLayoutProps) {
         <LeftSidebar />
 
         {/* Main Content */}
-        <main className="flex-1 overflow-y-auto smooth-scroll">{children}</main>
+        <main className="flex-1 overflow-y-auto smooth-scroll pb-24">{children}</main>
 
-        {/* Right Sidebar */}
+        {/* Right Sidebar - hidden on mobile/tablet */}
         <RightSidebar />
       </div>
 

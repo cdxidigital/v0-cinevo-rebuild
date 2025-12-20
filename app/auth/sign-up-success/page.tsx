@@ -1,26 +1,36 @@
 "use client"
 
 import { Button } from "@/components/ui/button"
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
+import { CinevoLogo } from "@/components/cinevo-logo"
+import { Mail, CheckCircle } from "lucide-react"
 import Link from "next/link"
 
 export default function SignUpSuccessPage() {
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-950 via-purple-950 to-slate-950 flex items-center justify-center p-4">
-      <Card className="w-full max-w-md border-cyan-500/30 bg-slate-900/50 backdrop-blur">
-        <CardHeader className="space-y-2">
-          <CardTitle className="text-2xl text-center text-white">Check your email</CardTitle>
-          <CardDescription className="text-center text-purple-300">We've sent you a confirmation link</CardDescription>
-        </CardHeader>
-        <CardContent className="space-y-4">
-          <p className="text-gray-300 text-center">Please verify your email address to activate your CINEVO account.</p>
-          <Link href="/auth/login" className="block">
-            <Button className="w-full bg-gradient-to-r from-cyan-500 to-purple-500 hover:from-cyan-600 hover:to-purple-600">
-              Back to Sign In
-            </Button>
+    <div className="min-h-screen bg-background flex items-center justify-center p-4">
+      <div className="w-full max-w-md text-center">
+        <div className="flex justify-center mb-6">
+          <CinevoLogo size="lg" variant="dark" />
+        </div>
+
+        <div className="bg-card/50 border border-border/40 rounded-2xl p-8">
+          <div className="w-16 h-16 rounded-full bg-[#13b97e]/10 border border-[#13b97e]/30 flex items-center justify-center mx-auto mb-6">
+            <CheckCircle className="w-8 h-8 text-[#13b97e]" />
+          </div>
+
+          <h1 className="text-2xl font-bold mb-2">Check your email</h1>
+          <p className="text-muted-foreground mb-6">We've sent you a confirmation link to verify your account.</p>
+
+          <div className="flex items-center justify-center gap-2 p-4 rounded-xl bg-secondary/50 mb-6">
+            <Mail className="w-5 h-5 text-[#00c1f4]" />
+            <span className="text-sm">Please verify your email to activate CINEVO</span>
+          </div>
+
+          <Link href="/auth/login">
+            <Button className="w-full h-12 font-bold gradient-cyan-green text-background">Back to Sign In</Button>
           </Link>
-        </CardContent>
-      </Card>
+        </div>
+      </div>
     </div>
   )
 }

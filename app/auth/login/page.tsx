@@ -1,13 +1,12 @@
 "use client"
 
 import type React from "react"
-
 import { useState } from "react"
 import { useRouter } from "next/navigation"
 import { createClient } from "@/lib/supabase/client"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
+import { CinevoLogo } from "@/components/cinevo-logo"
 import Link from "next/link"
 
 export default function LoginPage() {
@@ -30,7 +29,6 @@ export default function LoginPage() {
       })
 
       if (error) throw error
-
       router.push("/dashboard")
     } catch (err) {
       setError((err as Error).message)
@@ -40,53 +38,56 @@ export default function LoginPage() {
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-950 via-purple-950 to-slate-950 flex items-center justify-center p-4">
-      <Card className="w-full max-w-md border-purple-500/20 bg-slate-900/50 backdrop-blur">
-        <CardHeader className="space-y-2">
-          <CardTitle className="text-2xl text-center text-white">CINEVO</CardTitle>
-          <CardDescription className="text-center text-purple-300">Sign in to your media center</CardDescription>
-        </CardHeader>
-        <CardContent>
-          <form onSubmit={handleLogin} className="space-y-4">
+    <div className="min-h-screen bg-background flex items-center justify-center p-4">
+      <div className="w-full max-w-md">
+        <div className="text-center mb-8">
+          <div className="flex justify-center mb-4">
+            <CinevoLogo size="lg" variant="dark" />
+          </div>
+          <p className="text-muted-foreground">Sign in to your media center</p>
+        </div>
+
+        <div className="bg-card/50 border border-border/40 rounded-2xl p-8">
+          <form onSubmit={handleLogin} className="space-y-5">
             <div className="space-y-2">
-              <label className="text-sm font-medium text-white">Email</label>
+              <label className="text-sm font-medium">Email</label>
               <Input
                 type="email"
                 placeholder="your@email.com"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 required
-                className="bg-slate-800/50 border-purple-500/20 text-white placeholder-gray-500"
+                className="bg-secondary/50 border-border/50 h-12"
               />
             </div>
             <div className="space-y-2">
-              <label className="text-sm font-medium text-white">Password</label>
+              <label className="text-sm font-medium">Password</label>
               <Input
                 type="password"
                 placeholder="••••••••"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 required
-                className="bg-slate-800/50 border-purple-500/20 text-white placeholder-gray-500"
+                className="bg-secondary/50 border-border/50 h-12"
               />
             </div>
-            {error && <p className="text-red-400 text-sm">{error}</p>}
+            {error && <p className="text-[#ed4133] text-sm">{error}</p>}
             <Button
               type="submit"
               disabled={loading}
-              className="w-full bg-gradient-to-r from-cyan-500 to-purple-500 hover:from-cyan-600 hover:to-purple-600"
+              className="w-full h-12 font-bold gradient-cyan-green text-background"
             >
               {loading ? "Signing in..." : "Sign In"}
             </Button>
           </form>
-          <p className="text-center text-sm text-gray-400 mt-4">
+          <p className="text-center text-sm text-muted-foreground mt-6">
             Don't have an account?{" "}
-            <Link href="/auth/sign-up" className="text-cyan-400 hover:text-cyan-300">
+            <Link href="/auth/sign-up" className="text-[#00c1f4] hover:underline font-medium">
               Sign up
             </Link>
           </p>
-        </CardContent>
-      </Card>
+        </div>
+      </div>
     </div>
   )
 }

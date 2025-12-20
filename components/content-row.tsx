@@ -25,7 +25,7 @@ export function ContentRow({ title, subtitle, items }: ContentRowProps) {
 
   const scroll = (direction: "left" | "right") => {
     if (scrollRef.current) {
-      const scrollAmount = 280
+      const scrollAmount = 300
       scrollRef.current.scrollBy({
         left: direction === "left" ? -scrollAmount : scrollAmount,
         behavior: "smooth",
@@ -34,17 +34,17 @@ export function ContentRow({ title, subtitle, items }: ContentRowProps) {
   }
 
   return (
-    <section className="py-4">
-      <div className="flex items-center justify-between mb-3 px-6">
+    <section className="py-6">
+      <div className="flex items-center justify-between mb-4 px-6">
         <div>
-          <h2 className="text-xl font-bold">{title}</h2>
-          {subtitle && <p className="text-xs text-muted-foreground mt-0.5">{subtitle}</p>}
+          <h2 className="text-2xl font-bold">{title}</h2>
+          {subtitle && <p className="text-sm text-muted-foreground mt-0.5">{subtitle}</p>}
         </div>
-        <div className="flex items-center gap-1.5">
+        <div className="flex items-center gap-2">
           <Button
             variant="ghost"
             size="icon"
-            className="h-7 w-7 rounded-full bg-secondary/80 hover:bg-secondary"
+            className="h-8 w-8 rounded-full bg-secondary/80 hover:bg-secondary"
             onClick={() => scroll("left")}
           >
             <ChevronLeft className="w-4 h-4" />
@@ -52,7 +52,7 @@ export function ContentRow({ title, subtitle, items }: ContentRowProps) {
           <Button
             variant="ghost"
             size="icon"
-            className="h-7 w-7 rounded-full bg-secondary/80 hover:bg-secondary"
+            className="h-8 w-8 rounded-full bg-secondary/80 hover:bg-secondary"
             onClick={() => scroll("right")}
           >
             <ChevronRight className="w-4 h-4" />

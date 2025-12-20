@@ -7,7 +7,7 @@ const trendingContent = [
     id: 1,
     title: "Sci-Fi Blockbusters",
     description: "Epic space adventures and futuristic thrillers. All the latest sci-fi hits in one place.",
-    image: "/sci-fi-space-movie-poster-neon-blue.jpg",
+    image: "/sci-fi-space-movie-poster-neon.jpg",
     followers: 258598,
     badge: "CINEVO",
   },
@@ -15,7 +15,7 @@ const trendingContent = [
     id: 2,
     title: "Hot New Releases",
     description: "Fresh from theaters. The newest blockbusters now streaming exclusively.",
-    image: "/movie-theater-popcorn-cinema-lights.jpg",
+    image: "/movie-theater-popcorn-cinema.jpg",
     followers: 325789,
   },
   {
@@ -30,7 +30,7 @@ const trendingContent = [
     id: 4,
     title: "Your Release Radar",
     description: "New releases from directors and actors you follow. Never miss a premiere.",
-    image: "/red-carpet-premiere-spotlight-glamour.jpg",
+    image: "/red-carpet-premiere-spotlight.jpg",
     followers: 198472,
     badge: "NEW",
   },
@@ -48,31 +48,31 @@ const calmingContent = [
     id: 6,
     title: "Peaceful Documentaries",
     description: "Relaxing nature docs and calming visual journeys.",
-    image: "/peaceful-nature-documentary-mountains-forest.jpg",
+    image: "/peaceful-nature-documentary-mountains.jpg",
   },
   {
     id: 7,
     title: "Feel-Good Classics",
     description: "Heartwarming stories that never get old.",
-    image: "/classic-feel-good-movie-vintage-warm.jpg",
+    image: "/classic-feel-good-movie-vintage.jpg",
   },
   {
     id: 8,
     title: "Ambient Cinema",
     description: "Visual experiences for relaxation and focus.",
-    image: "/ambient-calm-blue-ocean-waves-serene.jpg",
+    image: "/ambient-calm-blue-ocean-waves.jpg",
   },
   {
     id: 9,
     title: "Lo-fi Vibes",
     description: "Chill movies with laid-back atmospheres.",
-    image: "/lofi-aesthetic-anime-city-night-rain.jpg",
+    image: "/lofi-aesthetic-anime-city-night.jpg",
   },
   {
     id: 10,
     title: "It's A Hit!",
     description: "Critically acclaimed crowd pleasers.",
-    image: "/cinema-award-golden-statue-spotlight.jpg",
+    image: "/cinema-award-oscar-statue-gold.jpg",
   },
 ]
 
@@ -81,21 +81,21 @@ const actionContent = [
     id: 11,
     title: "Adrenaline Rush",
     description: "Non-stop action and explosive entertainment.",
-    image: "/action-movie-explosion-fire-intense.jpg",
+    image: "/action-movie-explosion-fire.jpg",
     followers: 412567,
   },
   {
     id: 12,
     title: "Martial Arts Masters",
     description: "The best in hand-to-hand combat cinema.",
-    image: "/martial-arts-kung-fu-movie-warrior.jpg",
+    image: "/martial-arts-kung-fu-movie.jpg",
     followers: 189234,
   },
   {
     id: 13,
     title: "Superhero Central",
     description: "Caped crusaders and super-powered adventures.",
-    image: "/superhero-comic-movie-dark-epic.jpg",
+    image: "/superhero-comic-movie-dark.jpg",
     followers: 567890,
     badge: "POPULAR",
   },
@@ -120,9 +120,9 @@ export default function Home() {
     <AppLayout>
       <MainHeader />
 
-      <div className="py-4 px-6">
-        <h1 className="text-3xl font-bold mb-1">Home</h1>
-        <p className="text-sm text-muted-foreground">Not just another manic Monday.</p>
+      <div className="py-6 px-6">
+        <h1 className="text-4xl font-bold mb-2">Home</h1>
+        <p className="text-muted-foreground">Not just another manic Monday.</p>
       </div>
 
       <ContentRow title="Trending Now" subtitle="What everyone's watching this week" items={trendingContent} />

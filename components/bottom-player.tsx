@@ -28,22 +28,23 @@ export function BottomPlayer() {
   const currentMedia = {
     title: "Dune: Part Two",
     subtitle: "2024 • Denis Villeneuve",
+    image: "/dune-desert-movie-poster.jpg",
     duration: "2:46:32",
     current: "0:58:14",
   }
 
   return (
-    <div className="h-[72px] bg-card/95 backdrop-blur-xl border-t border-border/50 flex items-center px-4 gap-4">
+    <div className="h-20 bg-card/95 backdrop-blur-xl border-t border-border/50 flex items-center px-4 gap-4">
       {/* Current Media Info */}
-      <div className="flex items-center gap-3 w-56 min-w-0">
-        <Button variant="ghost" size="icon" className="h-7 w-7 text-muted-foreground hover:text-foreground shrink-0">
+      <div className="flex items-center gap-3 w-64 min-w-0">
+        <Button variant="ghost" size="icon" className="h-8 w-8 text-muted-foreground hover:text-foreground shrink-0">
           <Plus className="w-4 h-4" />
         </Button>
 
         <img
-          src="/dune-movie-desert.jpg"
+          src={currentMedia.image || "/placeholder.svg"}
           alt={currentMedia.title}
-          className="w-11 h-11 rounded-lg object-cover shrink-0"
+          className="w-12 h-12 rounded-lg object-cover shrink-0"
         />
 
         <div className="min-w-0 flex-1">
@@ -54,7 +55,7 @@ export function BottomPlayer() {
         <Button
           variant="ghost"
           size="icon"
-          className={`h-7 w-7 shrink-0 ${isLiked ? "text-[#ed4133]" : "text-muted-foreground hover:text-foreground"}`}
+          className={`h-8 w-8 shrink-0 ${isLiked ? "text-[#ed4133]" : "text-muted-foreground hover:text-foreground"}`}
           onClick={() => setIsLiked(!isLiked)}
         >
           <Heart className={`w-4 h-4 ${isLiked ? "fill-current" : ""}`} />
@@ -62,36 +63,36 @@ export function BottomPlayer() {
       </div>
 
       {/* Playback Controls */}
-      <div className="flex-1 flex flex-col items-center gap-1 max-w-xl">
-        <div className="flex items-center gap-3">
-          <Button variant="ghost" size="icon" className="h-7 w-7 text-muted-foreground hover:text-foreground">
-            <Shuffle className="w-3.5 h-3.5" />
+      <div className="flex-1 flex flex-col items-center gap-1 max-w-2xl">
+        <div className="flex items-center gap-4">
+          <Button variant="ghost" size="icon" className="h-8 w-8 text-muted-foreground hover:text-foreground">
+            <Shuffle className="w-4 h-4" />
           </Button>
 
-          <Button variant="ghost" size="icon" className="h-8 w-8 text-foreground hover:text-[#00c1f4]">
-            <SkipBack className="w-4 h-4" />
+          <Button variant="ghost" size="icon" className="h-9 w-9 text-foreground hover:text-[#00c1f4]">
+            <SkipBack className="w-5 h-5" />
           </Button>
 
           <Button
             size="icon"
-            className="h-9 w-9 rounded-full bg-white text-background hover:bg-white/90 hover:scale-105 transition-transform"
+            className="h-10 w-10 rounded-full bg-white text-background hover:bg-white/90 hover:scale-105 transition-transform"
             onClick={() => setIsPlaying(!isPlaying)}
           >
-            {isPlaying ? <Pause className="w-4 h-4 fill-current" /> : <Play className="w-4 h-4 fill-current ml-0.5" />}
+            {isPlaying ? <Pause className="w-5 h-5 fill-current" /> : <Play className="w-5 h-5 fill-current ml-0.5" />}
           </Button>
 
-          <Button variant="ghost" size="icon" className="h-8 w-8 text-foreground hover:text-[#00c1f4]">
-            <SkipForward className="w-4 h-4" />
+          <Button variant="ghost" size="icon" className="h-9 w-9 text-foreground hover:text-[#00c1f4]">
+            <SkipForward className="w-5 h-5" />
           </Button>
 
-          <Button variant="ghost" size="icon" className="h-7 w-7 text-muted-foreground hover:text-foreground">
-            <Repeat className="w-3.5 h-3.5" />
+          <Button variant="ghost" size="icon" className="h-8 w-8 text-muted-foreground hover:text-foreground">
+            <Repeat className="w-4 h-4" />
           </Button>
         </div>
 
         {/* Progress Bar */}
         <div className="flex items-center gap-2 w-full">
-          <span className="text-[11px] text-muted-foreground w-11 text-right tabular-nums">{currentMedia.current}</span>
+          <span className="text-xs text-muted-foreground w-12 text-right">{currentMedia.current}</span>
           <Slider
             value={[progress]}
             onValueChange={(value) => setProgress(value[0])}
@@ -99,16 +100,16 @@ export function BottomPlayer() {
             step={0.1}
             className="flex-1 [&_[role=slider]]:h-3 [&_[role=slider]]:w-3 [&_[role=slider]]:border-0 [&_[role=slider]]:bg-white [&_.bg-primary]:bg-[#00c1f4]"
           />
-          <span className="text-[11px] text-muted-foreground w-11 tabular-nums">{currentMedia.duration}</span>
+          <span className="text-xs text-muted-foreground w-12">{currentMedia.duration}</span>
         </div>
       </div>
 
       {/* Volume & Extra Controls */}
-      <div className="flex items-center gap-2 w-44 justify-end">
+      <div className="flex items-center gap-3 w-48 justify-end">
         <Button
           variant="ghost"
           size="icon"
-          className="h-7 w-7 text-muted-foreground hover:text-foreground"
+          className="h-8 w-8 text-muted-foreground hover:text-foreground"
           onClick={() => setIsMuted(!isMuted)}
         >
           {isMuted ? <VolumeX className="w-4 h-4" /> : <Volume2 className="w-4 h-4" />}
@@ -121,10 +122,10 @@ export function BottomPlayer() {
             if (value[0] > 0) setIsMuted(false)
           }}
           max={100}
-          className="w-20 [&_[role=slider]]:h-3 [&_[role=slider]]:w-3 [&_[role=slider]]:border-0 [&_[role=slider]]:bg-white [&_.bg-primary]:bg-white"
+          className="w-24 [&_[role=slider]]:h-3 [&_[role=slider]]:w-3 [&_[role=slider]]:border-0 [&_[role=slider]]:bg-white [&_.bg-primary]:bg-white"
         />
 
-        <Button variant="ghost" size="icon" className="h-7 w-7 text-muted-foreground hover:text-foreground">
+        <Button variant="ghost" size="icon" className="h-8 w-8 text-muted-foreground hover:text-foreground">
           <Maximize2 className="w-4 h-4" />
         </Button>
 
